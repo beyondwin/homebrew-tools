@@ -1,5 +1,6 @@
 # FixThis CLI/MCP 설치 레시피.
 # 제품 소스와 사용법은 https://github.com/beyondwin/FixThis
+# bottle 블록은 brew pr-pull 워크플로가 갱신합니다. 손으로 고치지 않습니다.
 class Fixthis < Formula
   desc "Agent-first feedback handoff for Jetpack Compose Android apps"
   homepage "https://github.com/beyondwin/FixThis"
