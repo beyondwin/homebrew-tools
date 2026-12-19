@@ -56,7 +56,8 @@ flowchart LR
 
 | 경로 | 하는 일 |
 | --- | --- |
-| `Formula/fixthis.rb` | 배포 묶음 URL, 체크섬, JDK 21, 실행 파일 연결 |
+| `Formula/fixthis.rb` | 배포 묶음 URL, 체크섬, bottle, JDK 21, 실행 파일 연결 |
+| `.github/workflows/publish.yml` | bottle을 릴리스에 올리고 formula를 `main`에 반영 |
 | [FixThis](https://github.com/beyondwin/FixThis) | 제품 코드, 문서, 릴리스 |
 
 탭 이름은 `beyondwin/tools`입니다. `brew tap beyondwin/tools` 후 `brew install fixthis`도 같은 패키지를 설치합니다.
@@ -74,7 +75,7 @@ brew uninstall fixthis
 ## 버전 올리기
 
 1. [FixThis Release](https://github.com/beyondwin/FixThis/releases)에 `fixthis-cli-mcp-vX.Y.Z.tar.gz`와 `.sha256`이 공개됐는지 확인합니다.
-2. `Formula/fixthis.rb`의 `url`과 `sha256`만 그 릴리스에 맞춥니다.
+2. 브랜치에서 `Formula/fixthis.rb`의 `url`과 `sha256`만 그 릴리스에 맞춥니다. `bottle do` 블록은 건드리지 않습니다.
 3. 확인:
 
    ```bash
@@ -84,6 +85,16 @@ brew uninstall fixthis
    ```
 
    `audit` / `livecheck`는 Homebrew 탭 클론(`brew --repo beyondwin/tools`)을 읽습니다. 이 저장소가 그 경로가 아니면 푸시한 뒤 `brew update` 하고 검수하세요.
+4. pull request를 열고 `brew test-bot`이 통과할 때까지 기다립니다. 이때 bottle(미리 빌드한 패키지)이 만들어집니다.
+5. **직접 병합하지 말고** `brew pr-pull` 워크플로를 실행합니다. bottle을 이 저장소의 릴리스에 올리고, `bottle do` 블록을 새 버전에 맞춘 뒤 `main`에 반영합니다.
+
+   ```bash
+   gh workflow run publish.yml -R beyondwin/homebrew-tools -f pull_request=<PR 번호>
+   ```
+
+   직접 병합하면 `bottle do` 블록이 이전 버전을 가리켜 설치가 실패합니다.
+
+bottle 덕분에 Xcode나 Command Line Tools 버전이 오래된 Mac에서도 설치됩니다.
 
 제품 문서, CLI 동작, Gradle 플러그인은 이 저장소에서 고치지 않습니다.
 
