@@ -13,6 +13,13 @@ class Fixthis < Formula
     strategy :github_latest
   end
 
+  bottle do
+    root_url "https://github.com/beyondwin/homebrew-tools/releases/download/fixthis-1.7.0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "f600b525867bb4ac338939ec295e48512f193ec5b2a6a6a294b347b5a2584c4f"
+    sha256 cellar: :any_skip_relocation, x86_64_linux: "8b12770ebf8937f6734e29b4bf37297a0ed58d5ad6c17206fecf4183f6703d12"
+  end
+
   depends_on "openjdk@21"
 
   def install
