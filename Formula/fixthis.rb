@@ -4,8 +4,8 @@
 class Fixthis < Formula
   desc "Agent-first feedback handoff for Jetpack Compose Android apps"
   homepage "https://github.com/beyondwin/FixThis"
-  url "https://github.com/beyondwin/FixThis/releases/download/v1.7.1/fixthis-cli-mcp-v1.7.1.tar.gz"
-  sha256 "875f4996b975ead98f3270be979d6a835dbce52d579593c1d76fe6543f686864"
+  url "https://github.com/beyondwin/FixThis/releases/download/v1.7.2/fixthis-cli-mcp-v1.7.2.tar.gz"
+  sha256 "7f01a3252db146a3e8a1f1fe942fb8a8c9402efce73ab1ce9f6bb65f4733ab00"
   license "MIT"
 
   livecheck do
