@@ -94,7 +94,7 @@ brew uninstall fixthis
 
    직접 병합하면 `bottle do` 블록이 이전 버전을 가리켜 설치가 실패합니다.
 
-bottle 덕분에 Xcode나 Command Line Tools 버전이 오래된 Mac에서도 설치됩니다.
+bottle은 Apple Silicon Mac(macOS 26 이상)과 x86_64 Linux용입니다. 여기서는 Xcode나 Command Line Tools 버전과 상관없이 설치됩니다. 그 밖의 Mac에서는 Homebrew가 소스 빌드로 처리하므로 최신 개발 도구가 필요합니다.
 
 제품 문서, CLI 동작, Gradle 플러그인은 이 저장소에서 고치지 않습니다.
 
