@@ -14,9 +14,9 @@ class Fixthis < Formula
   end
 
   bottle do
-    root_url "https://github.com/beyondwin/homebrew-tools/releases/download/fixthis-1.7.1"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "77ab22a01eb3bfe4bd7bd529691ea98f7c8406efe6f36471178fb048c02731e1"
-    sha256 cellar: :any_skip_relocation, x86_64_linux: "8ab424a93f780be6dfdb1f9a417f33666398e41c7b3552e804fa4f509a9e0782"
+    root_url "https://github.com/beyondwin/homebrew-tools/releases/download/fixthis-1.7.2"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "c33e60af36a28b78cec15f774247302b61df1988f1c017d3c0946c9b7519fa1e"
+    sha256 cellar: :any_skip_relocation, x86_64_linux: "d0ecb244f4c5ff2380f70f009125198b62c005d8d66db8aaab62d29b60c97939"
   end
 
   depends_on "openjdk@21"
